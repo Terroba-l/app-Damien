@@ -38,3 +38,11 @@ Le contenu n'est pas générique : il est calé sur un profil précis (1m75, ~70
 ## Technique
 
 HTML/CSS/JS vanilla dans un fichier unique. Thèmes clair et sombre suivant le réglage du système, avec bascule manuelle. Graphiques en SVG généré à la volée. Aucune requête réseau.
+
+## Matériel de référence
+
+`reference/lutte-mathias/` contient la transcription de dix programmes de préparation physique de **lutte** écrits pour **Mathias** (force et hypertrophie, endurance de force, explosivité, anaérobie lactique), avec les PDF d'origine conservés tels quels. Chaque séance a un Markdown lisible et une entrée structurée dans `programmes.json`.
+
+C'est de la documentation source, à part de l'app : elle ne décrit pas le programme ci-dessus et n'est pas chargée par `index.html`.
+
+⚠️ Si ces séances servent un jour de base : plusieurs de leurs mouvements (arraché, épaulé, dips lestés en grande amplitude) figurent précisément dans la zone rouge de ce programme-ci, construit autour d'une épaule à protéger. Les deux logiques ne se mélangent pas telles quelles.

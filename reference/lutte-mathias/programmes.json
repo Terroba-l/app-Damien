@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "athlete": "Mathias",
+  "discipline": "Lutte / sports de combat",
+  "categories": [
+    { "id": "force", "label": "Force & Hypertrophie" },
+    { "id": "endurance-de-force", "label": "Endurance de force" },
+    { "id": "explosivite", "label": "Explosivité & Puissance" },
+    { "id": "lactique", "label": "Anaérobie lactique & Cardio" }
+  ],
+  "seances": [
+    {
+      "id": "force-02",
+      "titre": "Séance Force – Hypertrophie Lutte & Prévention",
+      "categorie": "force",
+      "markdown": "programmes/force-02-hypertrophie-lutte-prevention.md",
+      "source": "sources/FORCE_2.pdf",
+      "echauffement": [
+        "Mobilité : cervicale, scapulaire, thoracique",
+        "Activation spécifique : bandes élastiques, rotations bras/épaules",
+        "2 à 3 séries légères de chaque exercice avec charges réduites"
+      ],
+      "blocs": [
+        {
+          "nom": "Tirage front + rowing serviette",
+          "tours": 5,
+          "exercices": [
+            { "nom": "Tirage front sur banc (barre ou haltères)", "reps": 5 },
+            { "nom": "Tirage rowing avec serviette", "reps": 6 }
+          ]
+        },
+        {
+          "nom": "SDT AZERI (volume progressif)",
+          "exercices": [
+            { "nom": "SDT Azeri", "charge_kg": 20, "reps": 70 },
+            { "nom": "SDT Azeri", "charge_kg": 30, "reps": 50 },
+            { "nom": "SDT Azeri", "charge_kg": 40, "reps": 30 }
+          ]
+        },
+        {
+          "nom": "Zercher + saisie papillon",
+          "tours": 5,
+          "exercices": [
+            { "nom": "Zercher sur chaise romaine", "reps": 5 },
+            { "nom": "Maintien medecine ball en saisie papillon", "duree_sec": 20 }
+          ]
+        },
+        {
+          "nom": "Prise alternée + ball slam",
+          "series": 4,
+          "exercices": [
+            { "nom": "Prise alternée à la barre", "charge_kg": 35, "reps": 30 },
+            { "nom": "Half Kneeling Ball Slam", "reps": 6, "note": "3 gauche / 3 droite" }
+          ]
+        },
+        {
+          "nom": "Tractions lestées",
+          "series": 3,
+          "exercices": [{ "nom": "Tractions lestées", "reps": 8, "note": "lourdes" }]
+        }
+      ],
+      "retour_au_calme": [
+        "5 min tapis de course léger",
+        "Étirements le soir, pas juste après la séance (risque de blessure)"
+      ]
+    },
+    {
+      "id": "force-03",
+      "titre": "Programme endurance de force – lutte",
+      "categorie": "endurance-de-force",
+      "markdown": "programmes/force-03-endurance-de-force.md",
+      "source": "sources/FORCE_3.pdf",
+      "echauffement": [
+        "Échauffement bulgare avec charges de 2 à 4 kg",
+        "Barre de 20 kg pour une première activation musculaire avant le circuit"
+      ],
+      "blocs": [
+        {
+          "nom": "Circuit barre – sans poser la barre",
+          "tours": 6,
+          "repos_entre_exercices_sec": 0,
+          "note": "Premier tour léger, puis augmenter progressivement la charge. Récupération 2 min après le circuit.",
+          "exercices": [
+            { "nom": "Soulevé de terre", "reps": 10 },
+            { "nom": "Rowing barre", "reps": 10 },
+            { "nom": "Développé militaire", "reps": 10 },
+            { "nom": "Back squat", "reps": 10 },
+            { "nom": "Good morning", "reps": 10 }
+          ]
+        },
+        {
+          "nom": "Travail avec haltères",
+          "series": 4,
+          "exercices": [
+            {
+              "nom": "Haltères sol → au-dessus de la tête",
+              "reps": 12,
+              "note": "Descendre toucher le sol, remonter bras au-dessus de la tête, contrôle total"
+            }
+          ]
+        },
+        {
+          "nom": "Tractions & Dips",
+          "tours": 3,
+          "exercices": [
+            { "nom": "Tractions", "reps": 15 },
+            { "nom": "Dips", "reps": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "force-04",
+      "titre": "Programme Force – Hypertrophie",
+      "categorie": "force",
+      "markdown": "programmes/force-04-hypertrophie.md",
+      "source": "sources/FORCE_4.pdf",
+      "echauffement": [
+        "5 min vélo, rameur, assault bike, skierg ou tapis de course",
+        "4 × 10 reps élévation frontale à l'haltère 7 kg"
+      ],
+      "blocs": [
+        {
+          "nom": "Bloc 1",
+          "tours": 5,
+          "exercices": [
+            { "nom": "Soulevé de terre sumo", "reps": 5, "intensite": "80 % du max" },
+            { "nom": "Kettlebell arraché entre step", "reps": 10 }
+          ]
+        },
+        {
+          "nom": "Bloc 2",
+          "tours": 5,
+          "exercices": [
+            { "nom": "Fentes avant (front fente)", "reps": 5 },
+            { "nom": "Garde Greco position très fléchie, dos droit", "duree_sec": 60, "note": "30 sec jambe droite / 30 sec jambe gauche" }
+          ]
+        },
+        {
+          "nom": "Bloc 3",
+          "tours": 5,
+          "exercices": [
+            { "nom": "Développé couché au sol avec haltères, hanches levées", "reps": 5 },
+            { "nom": "Lancés de medicine ball au sol", "reps": 6 }
+          ]
+        },
+        {
+          "nom": "Bloc 4 – Épaules & Gym",
+          "tours": 5,
+          "intensite": "90 % du max",
+          "exercices": [
+            { "nom": "Développé militaire", "reps": 5 },
+            { "nom": "Landmine rotation bas", "reps": 20, "note": "10 de chaque côté" }
+          ]
+        },
+        {
+          "nom": "Bloc 5 – Coordination & Repérage dans l'espace",
+          "exercices": [
+            { "nom": "Travail de nuque (surpassé)", "series": 4, "reps": 20, "charge_kg": 10 },
+            { "nom": "Good morning bas", "series": 3, "reps": 10 },
+            { "nom": "Lombaires (au sol ou sur banc)", "series": 4, "reps": 30 }
+          ]
+        }
+      ],
+      "charges_attendues": {
+        "SDT sumo": "130-160 kg",
+        "Fente avant": "110-130 kg",
+        "Développé couché au sol": "40 kg haltère",
+        "Développé militaire": "55-65 kg"
+      }
+    },
+    {
+      "id": "force-05",
+      "titre": "Programme force / endurance de force + Circuit métabolique géorgien",
+      "categorie": "endurance-de-force",
+      "markdown": "programmes/force-05-endurance-circuit-georgien.md",
+      "source": "sources/FORCE_5.pdf",
+      "blocs": [
+        {
+          "nom": "Bloc 1 – Force et endurance de force",
+          "series": 4,
+          "type": "supersets",
+          "supersets": [
+            [
+              { "nom": "Développé couché avec kettlebell", "reps": 8 },
+              { "nom": "Tirages alternés avec kettlebell", "reps": 20 }
+            ],
+            [
+              { "nom": "Pull-over", "reps": 8 },
+              { "nom": "Dips lestés", "reps": 10 }
+            ],
+            [
+              { "nom": "Good morning sumo", "reps": 8 },
+              { "nom": "Isométrie barre (pronation/supination)", "duree_sec": 20 }
+            ]
+          ]
+        },
+        {
+          "nom": "Circuit métabolique géorgien (Lado K.)",
+          "matches": "1 à 2",
+          "note": "1 match si fatigue élevée, 2 si bonne forme. Barre de 20 kg. 6 min par match.",
+          "sous_blocs": [
+            {
+              "nom": "Bloc A – Épaules & Dos",
+              "repos_apres_sec": 60,
+              "exercices": [
+                { "nom": "Élévations épaules (pronation)", "duree_sec": 30 },
+                { "nom": "Développé militaire face", "duree_sec": 30 },
+                { "nom": "Tirage pronation", "duree_sec": 30 },
+                { "nom": "Tirage bas du dos", "duree_sec": 30 },
+                { "nom": "Mouvements circulaires (moulin) en pronation", "duree_sec": 30 },
+                { "nom": "Élévations épaules pronation", "duree_sec": 30 }
+              ]
+            },
+            {
+              "nom": "Bloc B – Bras & Épaules postérieures",
+              "exercices": [
+                { "nom": "Curl biceps", "duree_sec": 30 },
+                { "nom": "Tirage supination", "duree_sec": 30 },
+                { "nom": "Développé arrière d'épaules", "duree_sec": 30 },
+                { "nom": "Tirage bas du dos supination", "duree_sec": 30 },
+                { "nom": "Moulin", "duree_sec": 60 }
+              ]
+            }
+          ]
+        }
+      ],
+      "retour_au_calme": ["Étirements"]
+    },
+    {
+      "id": "force-08",
+      "titre": "Programme Force & Volume – Haut du corps / Poignets / Grip",
+      "categorie": "force",
+      "markdown": "programmes/force-08-haut-du-corps-poignets-grip.md",
+      "source": "sources/FORCE_8.pdf",
+      "blocs": [
+        {
+          "nom": "1. Activation / Spécifique",
+          "exercices": [
+            { "nom": "Papillon allongé sur la poulie", "series": 5, "reps": 20 },
+            { "nom": "Exercice Khamzat à la poulie", "series": 3, "duree_sec": 180 }
+          ]
+        },
+        {
+          "nom": "2. Poussée verticale",
+          "exercices": [
+            { "nom": "Développé militaire assis", "reps_par_serie": [20, 15, 12, 12, 10] }
+          ]
+        },
+        {
+          "nom": "3. Bas du corps",
+          "exercices": [
+            { "nom": "Double squat bas", "series": 5, "reps": 5 },
+            { "nom": "SDT contre mur", "series": 5, "reps": 3 }
+          ]
+        },
+        {
+          "nom": "4. Poignets & grip",
+          "exercices": [
+            { "nom": "Haltère band sur barre – travail de poignet", "duree_sec": 90 },
+            { "nom": "Farmer walk", "note": "3 allers-retours de l'équivalent de deux tapis" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explo-03",
+      "titre": "Programme Explosivité – Puissance, Dos & Coordination",
+      "categorie": "explosivite",
+      "semaine": 1,
+      "markdown": "programmes/explosivite-03-puissance-dos-coordination.md",
+      "source": "sources/EXPLO_3E.pdf",
+      "objectif": "Développer la puissance dorsale, la coordination, la tonicité du tronc et les réflexes explosifs spécifiques à la lutte.",
+      "repos_entre_blocs_sec": [60, 90],
+      "blocs": [
+        {
+          "nom": "Bloc 1 – Rowing alterné & explosif",
+          "series": 5,
+          "exercices": [
+            { "nom": "Rowing barre prise alternée", "reps": 6, "note": "Ne pas lâcher la barre entre les mains" },
+            { "nom": "Rowing explosif départ barre au sol", "reps": 4, "note": "Exécution rapide, tempo explosif" }
+          ]
+        },
+        {
+          "nom": "Bloc 2 – T-Bar & Kettlebell",
+          "series": 5,
+          "exercices": [
+            { "nom": "T-Bar entre les jambes", "reps": 6, "note": "Mouvement balistique" },
+            { "nom": "Kettlebell snatch style gréco-romaine", "reps": 6, "note": "Puissance unilatérale, transfert vertical" }
+          ]
+        },
+        {
+          "nom": "Bloc 3 – Puissance & explosivité (full body)",
+          "series": 5,
+          "type": "supersets",
+          "supersets": [
+            [
+              { "nom": "Good morning", "reps": 15, "intensite": "50 % du 1RM" },
+              { "nom": "Bras à la volée (élastique ou poulie haute)", "reps": 6 }
+            ],
+            [
+              { "nom": "Zercher squat", "reps": 10, "intensite": "50 %" },
+              { "nom": "Squats sautés départ genoux", "reps": 6 }
+            ],
+            [
+              { "nom": "Développé militaire", "reps": 10, "intensite": "50 %" },
+              { "nom": "Squats sautés unilatéraux", "reps": 6, "note": "3 gauche / 3 droite" }
+            ],
+            [
+              { "nom": "Épaulé", "reps": 8, "intensite": "70 %", "note": "Barre gardée en main en position haute, répétitions continues" }
+            ]
+          ]
+        },
+        {
+          "nom": "Bloc 4 – Coordination & Repérage spatial",
+          "exercices": [
+            { "nom": "Travail de nuque surpassé", "series": 4, "reps": 20, "note": "10 reps si difficulté élevée" },
+            { "nom": "Rotation complète", "series": 3, "reps": "3 à 5 par côté" },
+            { "nom": "Lombaires (sol ou banc)", "series": 4, "reps": 30, "note": "Extension contrôlée, sans hyperlordose" }
+          ]
+        },
+        {
+          "nom": "Bloc 5 – Pliométrie pectoraux & triceps",
+          "tours": 2,
+          "exercices": [
+            { "nom": "Step-pompes dynamiques", "duree_sec": 60, "note": "2 mains sur step > 1 main au sol > centre > switch rapide" },
+            { "nom": "Pompes varan", "duree_sec": 30, "note": "Pompes saccadées rapides" },
+            { "nom": "Pompes coréennes", "note": "15 m aller-retour, appui bras / jambes tendues latéralement" }
+          ]
+        }
+      ],
+      "conseils": [
+        "Se concentrer sur la vitesse de contraction musculaire",
+        "Repos entre les blocs : 60 à 90 sec",
+        "Maîtriser la phase excentrique, même en explosivité",
+        "Bien s'hydrater et finir par un retour au calme ciblé"
+      ]
+    },
+    {
+      "id": "explo-07",
+      "titre": "Programme Full Body – Puissance & Explosivité (spécial lutte)",
+      "categorie": "explosivite",
+      "semaine": 1,
+      "markdown": "programmes/explosivite-07-full-body-lutte.md",
+      "source": "sources/EXPLO_7E.pdf",
+      "objectif": "Développer la force dynamique, l'explosivité musculaire et la puissance fonctionnelle pour les sports de combat.",
+      "echauffement": [
+        "5 à 10 min de cardio modéré (corde, rameur ou vélo)",
+        "Mobilisation articulaire complète (épaules, hanches, genoux)",
+        "1 série légère de chaque mouvement technique (barre vide, poids du corps)"
+      ],
+      "repos_entre_blocs_sec": [60, 90],
+      "blocs": [
+        {
+          "nom": "Bloc 1 – Poussée & Pliométrie",
+          "exercices": [
+            { "nom": "Développé couché avec haltères", "reps_par_serie": [15, 12, 10, 10], "intensite": "~70 % du max" },
+            { "nom": "Pompes Beterbiev", "series": 4, "reps": 10, "note": "Explosives, tempo saccadé" }
+          ]
+        },
+        {
+          "nom": "Bloc 2 – Explosivité tronc / hanches",
+          "exercices": [
+            { "nom": "Arraché à la barre (snatch)", "series": 4, "reps": 4, "note": "Barre sous tension sur toute l'amplitude" },
+            { "nom": "Tours de hanches avec élastique", "series": 4, "reps": 8 }
+          ]
+        },
+        {
+          "nom": "Bloc 3 – Jambes & Relance verticale",
+          "exercices": [
+            { "nom": "Back fentes serrées", "reps_par_serie": [10, 10, 8, 8, 6] },
+            { "nom": "Saut sur box (départ genoux)", "series": 5, "reps": 6 }
+          ]
+        },
+        {
+          "nom": "Bloc 4 – Chaîne postérieure & Snatch unilatéral",
+          "exercices": [
+            { "nom": "Good morning barre légère", "reps_par_serie": [12, 12, 10, 10, 8] },
+            { "nom": "Arraché kettlebell alterné", "series": 5, "reps": 6 }
+          ]
+        },
+        {
+          "nom": "Bloc 5 – Pliométrie medecine ball",
+          "tours": "2 à 3",
+          "note": "Choisir 3 à 4 exercices, 30–40 sec de travail par mouvement",
+          "selection": [
+            "Slam au sol (frontal)",
+            "Lancer oblique (mur ou sol)",
+            "Lancer arrière au-dessus de la tête",
+            "Russian twist explosif (rebond au sol)",
+            "Squat + lancer frontal",
+            "Step-up + lancer rotatif",
+            "Jump squat + slam",
+            "Rebond de med ball en push-up",
+            "Sprint départ med ball",
+            "Fente + lancer au sol (alternée)"
+          ]
+        }
+      ],
+      "conseils": [
+        "Respecter les temps de repos (60 à 90 sec) pour garder la qualité d'exécution",
+        "Privilégier la vitesse dans les mouvements explosifs, pas la charge maximale",
+        "Terminer par de la mobilité ciblée (hanches, ischios, thorax)"
+      ]
+    },
+    {
+      "id": "lactique-02",
+      "titre": "Programme Anaérobie Lactique",
+      "categorie": "lactique",
+      "markdown": "programmes/lactique-02-anaerobie.md",
+      "source": "sources/LACTIQUE_2.pdf",
+      "objectif": "Développer l'explosivité, l'endurance musculaire et la résistance à la fatigue lactique.",
+      "echauffement": ["2 tours de piste ou 5 min de vélo"],
+      "blocs": [
+        {
+          "nom": "Tapis de course",
+          "exercices": [
+            { "nom": "Sprint / repos", "repetitions": 15, "effort_sec": 30, "repos_sec": 30, "note": "Vitesse 12–14, descendre si trop difficile" }
+          ]
+        },
+        {
+          "nom": "Assault bike ou vélo",
+          "exercices": [
+            { "nom": "Intervalles 15/30", "series": 2, "duree_sec": 480, "effort_sec": 15, "repos_sec": 30 },
+            { "nom": "Intervalles 7/3", "series": 2, "repetitions": 10, "effort_sec": 7, "repos_sec": 3 }
+          ]
+        }
+      ],
+      "retour_au_calme": ["Étirements des ischio-jambiers"]
+    },
+    {
+      "id": "lactique-cardio",
+      "titre": "Lactique Cardio – Circuit cubain",
+      "categorie": "lactique",
+      "markdown": "programmes/lactique-cardio.md",
+      "source": "sources/LACTIQUE_CARDIO.pdf",
+      "echauffement": ["5 min vélo + articulations"],
+      "blocs": [
+        {
+          "nom": "Tapis de course en garde",
+          "note": "Pente 17–19°, marcher en fléchissant les genoux 15–20 min. Pauses toutes les 2 min si trop dur. Puis 5 min de pause.",
+          "duree_min": [15, 20]
+        },
+        {
+          "nom": "Circuit cubain",
+          "note": "3 matchs. Chaque match = 2 passages de la série, 30 sec de pause entre les passages, 2 min entre les matchs.",
+          "matches": [
+            {
+              "nom": "1er match – série A",
+              "passages": 2,
+              "pause_entre_passages_sec": 30,
+              "exercices": [
+                { "nom": "Rotation par-dessus la tête", "duree_sec": 30 },
+                { "nom": "Développé par-dessus la tête", "duree_sec": 30 },
+                { "nom": "15 tours dans un sens, 15 dans l'autre", "duree_sec": 30 },
+                { "nom": "Tracteur", "duree_sec": 30 },
+                { "nom": "Push devant", "duree_sec": 30 },
+                { "nom": "Latéral", "duree_sec": 30 }
+              ]
+            },
+            {
+              "nom": "2e match – série B",
+              "passages": 2,
+              "pause_entre_passages_sec": 30,
+              "exercices": [
+                { "nom": "Épaule", "duree_sec": 30, "note": "15 un bras, 15 l'autre" },
+                { "nom": "Tirage", "duree_sec": 30 },
+                { "nom": "Volant", "duree_sec": 30 },
+                { "nom": "Derrière la tête", "duree_sec": 30 },
+                { "nom": "Garde coude fermé", "duree_sec": 30 },
+                { "nom": "Épaule jeté", "duree_sec": 30 }
+              ]
+            },
+            {
+              "nom": "3e match – série A",
+              "passages": 2,
+              "pause_entre_passages_sec": 30,
+              "exercices": [
+                { "nom": "Rotation par-dessus la tête", "duree_sec": 30 },
+                { "nom": "Développé par-dessus la tête", "duree_sec": 30 },
+                { "nom": "15 tours dans un sens, 15 dans l'autre", "duree_sec": 30 },
+                { "nom": "Tracteur", "duree_sec": 30 },
+                { "nom": "Push devant", "duree_sec": 30 },
+                { "nom": "Latéral", "duree_sec": 30 }
+              ]
+            }
+          ]
+        },
+        {
+          "nom": "Finition",
+          "exercices": [{ "nom": "Lombaires sans poids", "series": 4, "reps": 40 }]
+        }
+      ],
+      "retour_au_calme": ["Étirements"]
+    },
+    {
+      "id": "lactique-piste",
+      "titre": "Séance Lactique – Préparation physique spécifique (piste 400 m)",
+      "categorie": "lactique",
+      "markdown": "programmes/lactique-piste-400m.md",
+      "source": "sources/LACTIQUE_PISTE_400M.pdf",
+      "echauffement": [
+        "2 tours de piste en trottinement",
+        "Étirements dynamiques ciblant les ischio-jambiers"
+      ],
+      "blocs": [
+        {
+          "nom": "Bloc lactique – piste",
+          "blocs_nb": 3,
+          "exercices": [
+            {
+              "nom": "400 m",
+              "repetitions": 3,
+              "objectif": "moins de 1'25",
+              "repos_entre_reps_sec": 60,
+              "repos_entre_blocs_sec": 240
+            }
+          ]
+        },
+        {
+          "nom": "Renforcement spécifique lutte (isométrie Greco)",
+          "exercices": [
+            { "nom": "Garde Greco position fléchie basse", "series": 2, "duree_sec": 180, "note": "Maintien, appuis, engagement postural" }
+          ]
+        }
+      ],
+      "retour_au_calme": ["Étirements ciblés : quadriceps, ischio-jambiers, mollets"]
+    }
+  ]
+}
