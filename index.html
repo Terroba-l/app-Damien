@@ -277,6 +277,9 @@ details .dbody{padding-top:var(--sp3)}
 .illus .sch svg *{fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
 .illus .sch svg .sol,.illus .sch svg .mur{stroke:var(--line-strong); stroke-width:2.5}
 .illus .sch svg .mat{stroke:var(--accent)}
+.illus .sch svg .plein{fill:currentColor; stroke:none}
+.illus .sch svg .ghost{stroke:var(--muted); stroke-dasharray:5 4; opacity:.55}
+.illus .sch svg .ligne{stroke:var(--muted); stroke-width:1.5; stroke-dasharray:3 3}
 .illus .sch svg .cote,.illus .sch svg .fleche{stroke:var(--muted); stroke-width:2}
 .illus .sch svg text{stroke:none; fill:var(--muted); font-family:var(--f-data); font-size:8px; letter-spacing:.06em; text-transform:uppercase}
 .illus .cr{font-family:var(--f-data); font-size:9.5px; color:var(--muted); line-height:1.35; margin-top:3px; display:block}
@@ -1454,155 +1457,153 @@ function lutteRisque(nom){ return LUTTE_RISQUE.find(r => r.re.test(nom)) || null
    geste faux, donc un exercice sans image juste reste sans image. */
 const LUTTE_SVG = {
 "garde-greco": `<svg viewBox="0 0 170 112" role="img" aria-label="Garde gréco, position fléchie basse">
-<path d="M8 104h154" class="sol"/>
-<circle cx="104" cy="24" r="9"/>
-<path d="M98 31 L74 56"/>
-<path d="M74 56 L62 80 L52 101"/>
-<path d="M74 56 L92 78 L88 101"/>
-<path d="M97 36 L124 44 M97 40 L122 56" class="arm"/>
-<path d="M118 40 l9 3 M116 53 l9 3" class="arm"/>
-<path d="M40 60 l0 40 M36 64 l4-5 4 5" class="cote"/>
-<text x="18" y="84" class="lbl">dos</text><text x="12" y="96" class="lbl">droit</text>
+<path d="M6 104h158" class="sol"/>
+<circle cx="112" cy="26" r="10" class="plein"/>
+<path d="M104 34 L74 54" stroke-width="13" class="corps"/>
+<path d="M74 54 L60 78 L54 102" stroke-width="9"/>
+<path d="M74 54 L94 76 L92 102" stroke-width="9"/>
+<path d="M104 38 L134 46" stroke-width="7"/>
+<path d="M102 44 L132 58" stroke-width="7"/>
+<circle cx="137" cy="47" r="4" class="plein"/><circle cx="135" cy="59" r="4" class="plein"/>
+<path d="M98 30 L70 48" class="ligne"/>
+<text x="6" y="26" class="lbl">dos plat</text>
+<text x="6" y="72" class="lbl">genoux</text><text x="6" y="83" class="lbl">très fléchis</text>
 </svg>`,
 
-"saisie-papillon": `<svg viewBox="0 0 170 112" role="img" aria-label="Maintien de medicine ball en saisie papillon">
-<circle cx="85" cy="22" r="9"/>
-<path d="M85 31 L85 64"/>
-<circle cx="85" cy="56" r="17" class="mat"/>
-<path d="M85 40 C62 40 54 52 60 64" class="arm"/>
-<path d="M85 40 C108 40 116 52 110 64" class="arm"/>
-<path d="M60 64 C68 72 78 70 85 66" class="arm"/>
-<path d="M110 64 C102 72 92 70 85 66" class="arm"/>
-<path d="M78 73 L70 104 M92 73 L100 104"/>
-<path d="M44 52 l10 6 M44 64 l10-6" class="cote"/>
-<path d="M126 52 l-10 6 M126 64 l-10-6" class="cote"/>
-<text x="60" y="14" class="lbl">coudes hauts</text>
+"saisie-papillon": `<svg viewBox="0 0 170 112" role="img" aria-label="Maintien de medicine ball, pression des deux avant-bras">
+<circle cx="85" cy="58" r="30" class="mat" stroke-width="5"/>
+<path d="M34 34 L52 46 L46 66 L30 70" stroke-width="10" stroke-linejoin="round"/>
+<path d="M136 34 L118 46 L124 66 L140 70" stroke-width="10" stroke-linejoin="round"/>
+<path d="M8 58 L26 58" class="fleche"/><path d="M21 53 l6 5 -6 5" class="fleche"/>
+<path d="M162 58 L144 58" class="fleche"/><path d="M149 53 l-6 5 6 5" class="fleche"/>
+<text x="34" y="18" class="lbl">coudes larges</text>
+<text x="62" y="106" class="lbl">on serre fort</text>
 </svg>`,
 
-"pont-de-nuque": `<svg viewBox="0 0 170 112" role="img" aria-label="Pont de nuque, travail de nuque surpassé">
-<path d="M8 104h154" class="sol"/>
-<path d="M44 100 C56 46 112 42 128 96" stroke-width="3.4"/>
-<circle cx="42" cy="94" r="9"/>
-<path d="M128 96 L124 103 M128 96 L136 103"/>
-<path d="M62 62 C76 54 96 54 110 62" class="arm"/>
-<text x="10" y="60" class="lbl">appui front</text><path d="M30 64 l10 20" class="cote"/>
-<path d="M86 34 l0 -12 M82 26 l4-5 4 5" class="cote"/>
-<text x="92" y="28" class="lbl">hanches hautes</text>
+"pont-de-nuque": `<svg viewBox="0 0 170 112" role="img" aria-label="Pont de nuque, appui sur le front">
+<path d="M6 100h158" class="sol"/>
+<path d="M44 92 C54 40 108 36 124 94" stroke-width="15" class="corps"/>
+<circle cx="40" cy="92" r="11" class="plein"/>
+<path d="M124 94 L118 99 M124 94 L132 99" stroke-width="8"/>
+<path d="M112 96 L136 96" stroke-width="7"/>
+<path d="M64 58 C78 50 94 50 104 58" stroke-width="7"/>
+<path d="M84 34 L84 16" class="fleche"/><path d="M79 21 l5 -6 5 6" class="fleche"/>
+<text x="94" y="22" class="lbl">hanches hautes</text>
+<text x="14" y="78" class="lbl">front</text>
+<text x="96" y="108" class="lbl">pieds à plat</text>
 </svg>`,
 
-"pompes-coreennes": `<svg viewBox="0 0 170 112" role="img" aria-label="Pompes coréennes, déplacement latéral">
-<path d="M8 100h154" class="sol"/>
-<circle cx="52" cy="54" r="8"/>
-<path d="M60 58 L116 72"/>
-<path d="M60 58 L58 96 M66 60 L70 96" class="arm"/>
-<path d="M116 72 L134 96 M116 72 L126 97"/>
-<path d="M92 40 l26 0" class="fleche"/><path d="M114 36 l6 4 -6 4" class="fleche"/>
-<path d="M78 40 l-26 0" class="fleche"/><path d="M56 36 l-6 4 6 4" class="fleche"/>
-<text x="62" y="30" class="lbl">latéral</text>
+"pompes-coreennes": `<svg viewBox="0 0 170 112" role="img" aria-label="Pompes coréennes, déplacement latéral en appui">
+<path d="M6 96h158" class="sol"/>
+<circle cx="46" cy="52" r="10" class="plein"/>
+<path d="M56 56 L128 72" stroke-width="13" class="corps"/>
+<path d="M56 58 L52 94" stroke-width="7"/>
+<path d="M66 60 L72 94" stroke-width="7"/>
+<path d="M128 72 L146 94 M128 72 L136 95" stroke-width="8"/>
+<path d="M96 36 L130 36" class="fleche"/><path d="M125 31 l6 5 -6 5" class="fleche"/>
+<path d="M84 36 L50 36" class="fleche"/><path d="M55 31 l-6 5 6 5" class="fleche"/>
+<text x="48" y="24" class="lbl">on se déplace de côté</text>
+<text x="14" y="108" class="lbl">appui bras · jambes tendues</text>
 </svg>`,
 
 "step-pompes": `<svg viewBox="0 0 170 112" role="img" aria-label="Step-pompes dynamiques">
-<path d="M8 100h154" class="sol"/>
-<rect x="30" y="74" width="44" height="26" rx="3" class="mat"/>
-<circle cx="62" cy="48" r="8"/>
-<path d="M70 53 L126 70"/>
-<path d="M70 53 L56 74" class="arm"/>
-<path d="M76 56 L80 99" class="arm"/>
-<path d="M126 70 L142 99 M126 70 L134 100"/>
-<path d="M60 34 c12 -10 26 -10 36 0" class="fleche"/>
-<path d="M92 30 l5 5 -6 3" class="fleche"/>
-<text x="98" y="26" class="lbl">switch</text>
+<path d="M6 100h158" class="sol"/>
+<rect x="28" y="72" width="44" height="28" rx="3" class="mat" stroke-width="4"/>
+<circle cx="62" cy="46" r="10" class="plein"/>
+<path d="M70 52 L128 70" stroke-width="13" class="corps"/>
+<path d="M68 54 L54 72" stroke-width="7"/>
+<path d="M78 58 L82 98" stroke-width="7"/>
+<path d="M128 70 L144 99 M128 70 L134 100" stroke-width="8"/>
+<path d="M58 30 c14 -11 30 -11 42 0" class="fleche"/>
+<path d="M96 26 l6 5 -7 4" class="fleche"/>
+<text x="104" y="24" class="lbl">switch</text>
 </svg>`,
 
 "landmine-rotation": `<svg viewBox="0 0 170 112" role="img" aria-label="Landmine rotation basse">
-<path d="M8 100h154" class="sol"/>
-<path d="M14 98 L104 44" class="mat" stroke-width="4"/>
-<circle cx="16" cy="98" r="5" class="mat"/>
-<circle cx="120" cy="30" r="9"/>
-<path d="M120 39 L118 70 L108 98 M118 70 L132 98"/>
-<path d="M118 46 L104 44" class="arm"/>
-<path d="M124 50 L104 48" class="arm"/>
-<path d="M66 76 a40 40 0 0 1 44 -26" class="fleche"/>
-<path d="M104 46 l8 2 -5 6" class="fleche"/>
-<text x="26" y="34" class="lbl">bas → haut</text><text x="26" y="46" class="lbl">bassin tourne</text>
+<path d="M6 102h158" class="sol"/>
+<circle cx="14" cy="100" r="5" class="mat" stroke-width="3"/>
+<path d="M14 100 L96 86" class="ghost" stroke-width="4"/>
+<path d="M14 100 L104 36" class="mat" stroke-width="5"/>
+<path d="M44 92 a66 66 0 0 1 48 -50" class="fleche"/>
+<path d="M86 44 l8 -2 -2 8" class="fleche"/>
+<circle cx="120" cy="28" r="10" class="plein"/>
+<path d="M120 38 L116 70" stroke-width="13" class="corps"/>
+<path d="M116 70 L106 102 M116 70 L132 102" stroke-width="9"/>
+<path d="M118 44 L104 38" stroke-width="7"/>
+<path d="M120 52 L104 44" stroke-width="7"/>
+<text x="20" y="40" class="lbl">départ bas</text>
+<text x="20" y="52" class="lbl">(pointillé)</text>
+<text x="92" y="110" class="lbl">bassin tourne</text>
 </svg>`,
 
-"moulin": `<svg viewBox="0 0 170 112" role="img" aria-label="Moulin, mouvements circulaires à la barre">
-<path d="M8 104h154" class="sol"/>
-<circle cx="85" cy="56" r="9"/>
-<path d="M85 65 L85 86"/>
-<path d="M85 86 L74 104 M85 86 L96 104"/>
-<path d="M85 72 L62 76 M85 72 L108 76" class="arm"/>
-<path d="M48 76 L122 76" class="mat" stroke-width="4"/>
-<rect x="42" y="71" width="7" height="11" rx="2" class="mat"/>
-<rect x="121" y="71" width="7" height="11" rx="2" class="mat"/>
-<ellipse cx="85" cy="30" rx="40" ry="17" class="fleche"/>
-<path d="M125 30 l-7 -5 M125 30 l-7 6" class="fleche"/>
-<text x="56" y="12" class="lbl">cercle complet</text>
+"moulin": `<svg viewBox="0 0 170 112" role="img" aria-label="Moulin, la barre décrit un cercle autour du corps">
+<path d="M6 104h158" class="sol"/>
+<circle cx="85" cy="24" r="10" class="plein"/>
+<path d="M85 34 L85 72" stroke-width="14" class="corps"/>
+<path d="M85 72 L74 104 M85 72 L96 104" stroke-width="9"/>
+<path d="M78 44 L58 56 M92 44 L112 56" stroke-width="7"/>
+<path d="M52 56 L118 56" class="mat" stroke-width="6"/>
+<path d="M26 56 a59 59 0 0 1 59 -46 a59 59 0 0 1 59 46" class="fleche" stroke-width="2.5"/>
+<path d="M144 56 l-7 -6 M144 56 l6 -6" class="fleche" stroke-width="2.5"/>
+<text x="34" y="98" class="lbl">tour complet du corps</text>
 </svg>`,
 
-"ball-slam-genou": `<svg viewBox="0 0 170 112" role="img" aria-label="Half kneeling ball slam">
-<path d="M8 102h154" class="sol"/>
-<circle cx="86" cy="40" r="9"/>
-<path d="M86 49 L84 74"/>
-<path d="M84 74 L66 86 L66 101" />
-<path d="M84 74 L104 90 L104 101"/>
-<path d="M66 101 l-10 0" />
-<path d="M88 50 L98 22" class="arm"/><path d="M82 50 L92 20" class="arm"/>
-<circle cx="99" cy="13" r="10" class="mat"/>
-<path d="M124 30 l0 56" class="fleche"/><path d="M119 80 l5 8 5 -8" class="fleche"/>
-<text x="112" y="24" class="lbl">slam</text>
-<text x="14" y="96" class="lbl">genou au sol</text>
-</svg>`,
-
-"prise-alternee": `<svg viewBox="0 0 170 112" role="img" aria-label="Prise alternée à la barre">
-<path d="M14 56 L156 56" class="mat" stroke-width="5"/>
-<path d="M58 40 c-10 0 -14 7 -14 12 0 8 6 12 14 12" class="arm" stroke-width="3.4"/>
-<path d="M58 40 l0 6 M62 42 l0 6 M66 45 l0 5" class="arm"/>
-<path d="M112 72 c10 0 14 -7 14 -12 0 -8 -6 -12 -14 -12" class="arm" stroke-width="3.4"/>
-<path d="M112 72 l0 -6 M108 70 l0 -6 M104 67 l0 -5" class="arm"/>
-<text x="30" y="92" class="lbl">pronation</text>
-<text x="104" y="30" class="lbl">supination</text>
+"ball-slam-genou": `<svg viewBox="0 0 170 112" role="img" aria-label="Ball slam en demi-genou">
+<path d="M6 102h158" class="sol"/>
+<circle cx="76" cy="34" r="10" class="plein"/>
+<path d="M76 44 L74 72" stroke-width="13" class="corps"/>
+<path d="M74 72 L52 84 L52 101" stroke-width="9"/>
+<path d="M50 101 L66 101" stroke-width="7"/>
+<path d="M74 72 L98 82 L98 101" stroke-width="9"/>
+<path d="M96 101 L112 101" stroke-width="7"/>
+<path d="M80 48 L92 24" stroke-width="7"/><path d="M72 48 L84 22" stroke-width="7"/>
+<circle cx="90" cy="16" r="12" class="ghost"/>
+<circle cx="134" cy="92" r="12" class="mat" stroke-width="4"/>
+<path d="M104 24 a56 56 0 0 1 26 54" class="fleche"/>
+<path d="M126 70 l5 9 8 -5" class="fleche"/>
+<text x="8" y="92" class="lbl">genou</text><text x="8" y="103" class="lbl">au sol</text>
+<text x="112" y="22" class="lbl">slam</text>
 </svg>`,
 
 "sdt-contre-mur": `<svg viewBox="0 0 170 112" role="img" aria-label="Soulevé de terre contre mur">
-<path d="M8 102h154" class="sol"/>
-<path d="M34 10 L34 102" class="mur"/>
-<circle cx="86" cy="30" r="9"/>
-<path d="M80 37 L62 62"/>
-<path d="M62 62 L66 84 L60 101"/>
-<path d="M62 62 L78 84 L78 101"/>
-<path d="M78 40 L92 78" class="arm"/>
-<path d="M60 92 L112 92" class="mat" stroke-width="4"/>
-<circle cx="112" cy="92" r="9" class="mat"/>
-<path d="M44 44 l12 0" class="fleche"/><path d="M52 40 l6 4 -6 4" class="fleche"/>
-<text x="38" y="22" class="lbl">mur</text>
-<text x="64" y="112" class="lbl">barre aux tibias</text>
+<path d="M6 102h158" class="sol"/>
+<path d="M30 8 L30 102" class="mur"/>
+<circle cx="92" cy="28" r="10" class="plein"/>
+<path d="M84 36 L64 60" stroke-width="13" class="corps"/>
+<path d="M64 60 L68 82 L60 101" stroke-width="9"/>
+<path d="M64 60 L82 82 L82 101" stroke-width="9"/>
+<path d="M84 42 L94 80" stroke-width="7"/>
+<path d="M62 90 L118 90" class="mat" stroke-width="5"/>
+<circle cx="120" cy="90" r="10" class="mat" stroke-width="4"/>
+<path d="M38 52 L54 52" class="fleche"/><path d="M49 47 l6 5 -6 5" class="fleche"/>
+<text x="34" y="20" class="lbl">mur</text>
+<text x="62" y="108" class="lbl">barre aux tibias</text>
 </svg>`,
 
 "tapis-en-garde": `<svg viewBox="0 0 170 112" role="img" aria-label="Tapis de course en garde, pente 17 à 19 degrés">
-<path d="M12 100 L150 100 L150 58 Z" class="mat"/>
-<path d="M12 100 L150 58" stroke-width="3.2"/>
-<path d="M28 98 a26 26 0 0 1 10 -8" class="fleche"/>
-<text x="60" y="99" class="lbl">17–19°</text>
-<circle cx="104" cy="40" r="8"/>
-<path d="M100 47 L92 62"/>
-<path d="M92 62 L84 74 L78 80"/>
-<path d="M92 62 L102 72 L100 80"/>
-<path d="M100 50 L112 56" class="arm"/>
-<path d="M98 53 L110 62" class="arm"/>
-<text x="92" y="24" class="lbl">genoux fléchis</text>
+<path d="M10 98 L152 98 L152 54 Z" class="mat" stroke-width="4"/>
+<path d="M26 97 a24 24 0 0 1 9 -8" class="fleche"/>
+<text x="60" y="94" class="lbl">pente 17–19°</text>
+<circle cx="110" cy="34" r="10" class="plein"/>
+<path d="M104 42 L96 60" stroke-width="13" class="corps"/>
+<path d="M96 60 L84 70 L78 78" stroke-width="9"/>
+<path d="M96 60 L106 70 L102 80" stroke-width="9"/>
+<path d="M106 46 L122 52" stroke-width="7"/>
+<path d="M104 52 L120 60" stroke-width="7"/>
+<text x="92" y="20" class="lbl">genoux fléchis</text>
 </svg>`,
 
-"pompes-varan": `<svg viewBox="0 0 170 112" role="img" aria-label="Pompes varan, corps très bas">
-<path d="M8 96h154" class="sol"/>
-<circle cx="40" cy="68" r="8"/>
-<path d="M48 72 L124 84"/>
-<path d="M50 74 L46 94 M58 76 L62 94" class="arm"/>
-<path d="M124 84 L140 95 M124 84 L132 95"/>
-<path d="M60 56 l0 -8 M76 54 l0 -8 M92 56 l0 -8" class="cote"/>
-<text x="56" y="40" class="lbl">saccadé, rapide</text>
-<text x="24" y="110" class="lbl">corps rasant le sol</text>
+"pompes-varan": `<svg viewBox="0 0 170 112" role="img" aria-label="Pompes varan, corps rasant le sol">
+<path d="M6 96h158" class="sol"/>
+<path d="M50 62 L126 76" class="ghost" stroke-width="10"/>
+<circle cx="42" cy="76" r="10" class="plein"/>
+<path d="M52 78 L128 88" stroke-width="12" class="corps"/>
+<path d="M54 80 L48 94" stroke-width="7"/>
+<path d="M62 82 L66 94" stroke-width="7"/>
+<path d="M128 88 L142 95 M128 88 L136 95" stroke-width="7"/>
+<path d="M60 60 l0 -10 M76 58 l0 -10 M92 58 l0 -10" class="fleche"/>
+<text x="56" y="40" class="lbl">haut-bas rapide,</text><text x="56" y="51" class="lbl">amplitude courte</text>
+<text x="18" y="110" class="lbl">corps rasant le sol</text>
 </svg>`
 };
 
@@ -1633,7 +1634,7 @@ const LUTTE_MATCH = [
   [/tapis de course en garde/i,"tapis-en-garde"], [/sdt .*contre mur/i,"sdt-contre-mur"],
   [/zercher sur chaise/i,"zercher-chaise-romaine"], [/rowing avec serviette/i,"rowing-serviette"],
   [/tirage front sur banc/i,"tirage-front-banc"], [/sdt azeri/i,"sdt-azeri"],
-  [/rowing/i,"rowing-barre"], [/prise alternée/i,"prise-alternee"],
+  [/rowing/i,"rowing-barre"],
   [/soulevé de terre/i,"sdt"], [/développé couché/i,"developpe-couche"],
   [/développé militaire/i,"developpe-militaire"], [/pompes/i,"pompes"],
   [/épaulé/i,"epaule-jete"], [/400 m/i,"piste-400m"],

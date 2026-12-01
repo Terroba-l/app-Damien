@@ -30,13 +30,17 @@ Export et import des données en JSON depuis l'onglet Stats — c'est le seul mo
 
 Les exercices sont illustrés par trois sources, toutes embarquées dans `index.html` :
 
-- **12 schémas au trait** dessinés en SVG pour cette app, pour les positions que le texte décrit mal — garde Greco, saisie papillon, pont de nuque, pompes coréennes, landmine, moulin, prise alternée, tapis en garde… Ils suivent le thème clair/sombre et donnent des repères de position, pas une démonstration technique.
+- **11 schémas en SVG** dessinés pour cette app, pour les positions que le texte décrit mal — garde Greco, saisie papillon, pont de nuque, pompes coréennes, step-pompes, pompes varan, landmine, moulin, ball slam à genou, SDT contre mur, tapis en garde. Silhouettes pleines, position de départ en pointillé pour les mouvements, et suivi du thème clair/sombre. Ce sont des repères de position, pas une démonstration technique.
 - **11 photos de Wikimedia Commons** sous licence libre (domaine public, CC BY 2.0, CC BY-SA 3.0 et 4.0), vérifiées une par une et créditées dans l'app comme ici.
 - **4 visuels extraits des PDF d'origine** de la prog (tirage front sur banc, rowing avec serviette, SDT Azeri, Zercher sur chaise romaine).
 
-Un exercice sans illustration juste reste sans illustration : une image fausse apprend un geste faux. C'est pourquoi la moitié des mouvements — surtout le jargon du circuit cubain et du circuit géorgien — n'en ont pas. Deux candidates ont été écartées en cours de route pour cette raison : un « rowing inversé » proposé comme traction, et un tapis de course qui était un tapis de captation vidéo.
+Un exercice sans illustration juste reste sans illustration : une image fausse, ou qu'on ne comprend pas, apprend un geste faux. C'est pourquoi la moitié des mouvements — surtout le jargon du circuit cubain et du circuit géorgien — n'en ont pas. Trois candidates ont été écartées pour cette raison :
 
-Le détail des auteurs et des licences est dans l'app, onglet Lutte, section « Illustrations — provenance et licences ». Les images pèsent ~335 Ko en base64 ; `index.html` fait 466 Ko.
+- un « rowing inversé » (`Body-row-1.png`) que la recherche renvoyait pour « tractions » ;
+- un « tapis de course » qui était un tapis de captation vidéo pour studio ;
+- le schéma de la prise alternée, deux mains sur une barre, illisible à cette taille après deux tentatives.
+
+Le détail des auteurs et des licences est dans l'app, onglet Lutte, section « Illustrations — provenance et licences ». Les images pèsent ~335 Ko en base64 ; `index.html` fait 467 Ko.
 
 ## Les contraintes du programme
 
