@@ -26,6 +26,18 @@ Export et import des données en JSON depuis l'onglet Stats — c'est le seul mo
 
 **Lutte** — La prog de préparation physique de Mathias (10 séances : force et hypertrophie, endurance de force, explosivité, anaérobie lactique), consultable bloc par bloc : séries, reps, charges, durées, consignes d'exécution. Filtre par catégorie, chrono lançable sur les exercices minutés, et journal des séances faites. Chaque exercice qui tombe dans la zone rouge est signalé à l'endroit où il apparaît, et les séances concernées sont marquées dans la liste.
 
+## Illustrations
+
+Les exercices sont illustrés par trois sources, toutes embarquées dans `index.html` :
+
+- **12 schémas au trait** dessinés en SVG pour cette app, pour les positions que le texte décrit mal — garde Greco, saisie papillon, pont de nuque, pompes coréennes, landmine, moulin, prise alternée, tapis en garde… Ils suivent le thème clair/sombre et donnent des repères de position, pas une démonstration technique.
+- **11 photos de Wikimedia Commons** sous licence libre (domaine public, CC BY 2.0, CC BY-SA 3.0 et 4.0), vérifiées une par une et créditées dans l'app comme ici.
+- **4 visuels extraits des PDF d'origine** de la prog (tirage front sur banc, rowing avec serviette, SDT Azeri, Zercher sur chaise romaine).
+
+Un exercice sans illustration juste reste sans illustration : une image fausse apprend un geste faux. C'est pourquoi la moitié des mouvements — surtout le jargon du circuit cubain et du circuit géorgien — n'en ont pas. Deux candidates ont été écartées en cours de route pour cette raison : un « rowing inversé » proposé comme traction, et un tapis de course qui était un tapis de captation vidéo.
+
+Le détail des auteurs et des licences est dans l'app, onglet Lutte, section « Illustrations — provenance et licences ». Les images pèsent ~335 Ko en base64 ; `index.html` fait 466 Ko.
+
 ## Les contraintes du programme
 
 Le contenu n'est pas générique : il est calé sur un profil précis (1m75, ~70 kg, footballeur, antécédent de luxations d'épaule) et sur un objectif de prise de masse propre sans rechute.
