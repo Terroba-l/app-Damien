@@ -24,6 +24,8 @@ Export et import des données en JSON depuis l'onglet Stats — c'est le seul mo
 
 **Stats** — Volume de séries par groupe musculaire face aux cibles hebdomadaires, ratio tirage/poussée, records, historique.
 
+**Lutte** — La prog de préparation physique de Mathias (10 séances : force et hypertrophie, endurance de force, explosivité, anaérobie lactique), consultable bloc par bloc : séries, reps, charges, durées, consignes d'exécution. Filtre par catégorie, chrono lançable sur les exercices minutés, et journal des séances faites. Chaque exercice qui tombe dans la zone rouge est signalé à l'endroit où il apparaît, et les séances concernées sont marquées dans la liste.
+
 ## Les contraintes du programme
 
 Le contenu n'est pas générique : il est calé sur un profil précis (1m75, ~70 kg, footballeur, antécédent de luxations d'épaule) et sur un objectif de prise de masse propre sans rechute.
@@ -45,4 +47,6 @@ HTML/CSS/JS vanilla dans un fichier unique. Thèmes clair et sombre suivant le r
 
 C'est de la documentation source, à part de l'app : elle ne décrit pas le programme ci-dessus et n'est pas chargée par `index.html`.
 
-⚠️ Si ces séances servent un jour de base : plusieurs de leurs mouvements (arraché, épaulé, dips lestés en grande amplitude) figurent précisément dans la zone rouge de ce programme-ci, construit autour d'une épaule à protéger. Les deux logiques ne se mélangent pas telles quelles.
+Ces séances sont intégrées à l'app dans l'onglet **Lutte** : `programmes.json` y est embarqué tel quel, pour que l'app reste un fichier unique sans requête réseau. Le dossier `reference/` garde les sources lisibles hors de l'app (Markdown + PDF d'origine).
+
+⚠️ Plusieurs de leurs mouvements (arraché, épaulé, dips lestés en grande amplitude) figurent précisément dans la zone rouge de ce programme-ci, construit autour d'une épaule à protéger. L'app le signale exercice par exercice plutôt que de mélanger les deux logiques.

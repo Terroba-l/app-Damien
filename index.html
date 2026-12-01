@@ -91,10 +91,10 @@ nav.tabs{
   backdrop-filter:saturate(180%) blur(14px);
   border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom);
 }
-.tabs-in{max-width:680px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr)}
+.tabs-in{max-width:680px; margin:0 auto; display:grid; grid-template-columns:repeat(6,1fr)}
 .tab{
   background:none; border:0; padding:11px 2px 13px; position:relative;
-  font-family:var(--f-display); text-transform:uppercase; letter-spacing:.06em; font-size:12.5px; font-weight:700;
+  font-family:var(--f-display); text-transform:uppercase; letter-spacing:.03em; font-size:11.5px; font-weight:700;
   color:var(--muted); transition:color .15s;
 }
 .tab[aria-selected="true"]{color:var(--ink)}
@@ -105,7 +105,7 @@ nav.tabs{
 @media(min-width:860px){
   body{padding-bottom:var(--sp7)}
   nav.tabs{position:static; border-top:0; border-bottom:1px solid var(--line); background:var(--ground); backdrop-filter:none}
-  .tabs-in{grid-template-columns:repeat(5,max-content); gap:var(--sp5); padding:0 var(--sp4)}
+  .tabs-in{grid-template-columns:repeat(6,max-content); gap:var(--sp5); padding:0 var(--sp4)}
   .tab{padding:10px 0 12px}
   .tab[aria-selected="true"]::before{top:auto; bottom:-1px; left:0; right:0; border-radius:3px 3px 0 0}
 }
@@ -250,6 +250,25 @@ details summary::after{content:"+"; font-family:var(--f-data); color:var(--muted
 details[open] summary::after{content:"−"}
 details .dbody{padding-top:var(--sp3)}
 .foot{color:var(--muted); font-size:12px; text-align:center; padding:var(--sp6) 0 var(--sp4)}
+
+/* ═══════════════ LUTTE ═══════════════ */
+.tag{display:inline-block; font-family:var(--f-data); font-size:10px; text-transform:uppercase; letter-spacing:.08em; padding:2px 7px; border-radius:999px; border:1px solid var(--line-strong); color:var(--muted); white-space:nowrap}
+.tag.red{color:var(--danger); border-color:color-mix(in srgb,var(--danger) 45%,transparent); background:var(--danger-soft)}
+.tag.warn{color:var(--warn); border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.tag.ok{color:var(--good); border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.blk{border-top:1px solid var(--line); padding-top:var(--sp3); margin-top:var(--sp3)}
+.blk:first-child{border-top:0; padding-top:0; margin-top:0}
+.blk-h{display:flex; align-items:baseline; gap:var(--sp2); flex-wrap:wrap; margin-bottom:var(--sp2)}
+.blk-h b{font-family:var(--f-display); text-transform:uppercase; letter-spacing:.03em; font-size:13.5px}
+.blk-v{font-family:var(--f-data); font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+.blk-sub{margin-left:var(--sp3); padding-left:var(--sp3); border-left:2px solid var(--line)}
+.ex{display:flex; gap:var(--sp2); align-items:flex-start; padding:5px 0}
+.ex-b{flex:1; font-size:13.5px; line-height:1.4}
+.ex-p{display:block; font-family:var(--f-data); font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; margin-top:1px}
+.ex-n{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+.chrono{flex:0 0 auto; background:none; border:1px solid var(--line-strong); border-radius:999px; color:var(--muted); font-family:var(--f-data); font-size:10.5px; padding:3px 9px; margin-top:1px}
+.chrono:hover{color:var(--accent); border-color:var(--accent)}
+.seance-sum{display:flex; align-items:center; gap:var(--sp2); flex-wrap:wrap}
 </style>
 
 <header class="top">
@@ -267,6 +286,7 @@ details .dbody{padding-top:var(--sp3)}
     <button class="tab" role="tab" type="button" id="tab-padel" aria-controls="view-padel" data-view="padel"  aria-selected="false">Padel</button>
     <button class="tab" role="tab" type="button" id="tab-fuel" aria-controls="view-fuel" data-view="fuel"   aria-selected="false">Nutri</button>
     <button class="tab" role="tab" type="button" id="tab-stats" aria-controls="view-stats" data-view="stats"  aria-selected="false">Stats</button>
+    <button class="tab" role="tab" type="button" id="tab-lutte" aria-controls="view-lutte" data-view="lutte"  aria-selected="false">Lutte</button>
   </div>
 </nav>
 
@@ -276,6 +296,7 @@ details .dbody{padding-top:var(--sp3)}
   <section class="view" id="view-padel" role="tabpanel" aria-labelledby="tab-padel"></section>
   <section class="view" id="view-fuel" role="tabpanel" aria-labelledby="tab-fuel"></section>
   <section class="view" id="view-stats" role="tabpanel" aria-labelledby="tab-stats"></section>
+  <section class="view" id="view-lutte" role="tabpanel" aria-labelledby="tab-lutte"></section>
   <p class="foot">Tout est stocké en local sur cet appareil. Pense à exporter de temps en temps.</p>
 </main>
 
@@ -447,7 +468,974 @@ const PADEL_MEMO = [
 ];
 
 /* ════════════════════════════════════════════════════════════════
-   3. ÉTAT — localStorage
+   3. LUTTE — prog de Mathias, matériel de référence
+      Données reprises telles quelles de
+      reference/lutte-mathias/programmes.json (transcription des PDF).
+      Embarquées ici et non chargées en fetch : l'app reste un fichier
+      unique, ouvrable en file:// et sans aucune requête réseau.
+   ════════════════════════════════════════════════════════════════ */
+
+const LUTTE = {
+    "version": 1,
+    "athlete": "Mathias",
+    "discipline": "Lutte / sports de combat",
+    "categories": [
+      {
+        "id": "force",
+        "label": "Force & Hypertrophie"
+      },
+      {
+        "id": "endurance-de-force",
+        "label": "Endurance de force"
+      },
+      {
+        "id": "explosivite",
+        "label": "Explosivité & Puissance"
+      },
+      {
+        "id": "lactique",
+        "label": "Anaérobie lactique & Cardio"
+      }
+    ],
+    "seances": [
+      {
+        "id": "force-02",
+        "titre": "Séance Force – Hypertrophie Lutte & Prévention",
+        "categorie": "force",
+        "markdown": "programmes/force-02-hypertrophie-lutte-prevention.md",
+        "source": "sources/FORCE_2.pdf",
+        "echauffement": [
+          "Mobilité : cervicale, scapulaire, thoracique",
+          "Activation spécifique : bandes élastiques, rotations bras/épaules",
+          "2 à 3 séries légères de chaque exercice avec charges réduites"
+        ],
+        "blocs": [
+          {
+            "nom": "Tirage front + rowing serviette",
+            "tours": 5,
+            "exercices": [
+              {
+                "nom": "Tirage front sur banc (barre ou haltères)",
+                "reps": 5
+              },
+              {
+                "nom": "Tirage rowing avec serviette",
+                "reps": 6
+              }
+            ]
+          },
+          {
+            "nom": "SDT AZERI (volume progressif)",
+            "exercices": [
+              {
+                "nom": "SDT Azeri",
+                "charge_kg": 20,
+                "reps": 70
+              },
+              {
+                "nom": "SDT Azeri",
+                "charge_kg": 30,
+                "reps": 50
+              },
+              {
+                "nom": "SDT Azeri",
+                "charge_kg": 40,
+                "reps": 30
+              }
+            ]
+          },
+          {
+            "nom": "Zercher + saisie papillon",
+            "tours": 5,
+            "exercices": [
+              {
+                "nom": "Zercher sur chaise romaine",
+                "reps": 5
+              },
+              {
+                "nom": "Maintien medecine ball en saisie papillon",
+                "duree_sec": 20
+              }
+            ]
+          },
+          {
+            "nom": "Prise alternée + ball slam",
+            "series": 4,
+            "exercices": [
+              {
+                "nom": "Prise alternée à la barre",
+                "charge_kg": 35,
+                "reps": 30
+              },
+              {
+                "nom": "Half Kneeling Ball Slam",
+                "reps": 6,
+                "note": "3 gauche / 3 droite"
+              }
+            ]
+          },
+          {
+            "nom": "Tractions lestées",
+            "series": 3,
+            "exercices": [
+              {
+                "nom": "Tractions lestées",
+                "reps": 8,
+                "note": "lourdes"
+              }
+            ]
+          }
+        ],
+        "retour_au_calme": [
+          "5 min tapis de course léger",
+          "Étirements le soir, pas juste après la séance (risque de blessure)"
+        ]
+      },
+      {
+        "id": "force-03",
+        "titre": "Programme endurance de force – lutte",
+        "categorie": "endurance-de-force",
+        "markdown": "programmes/force-03-endurance-de-force.md",
+        "source": "sources/FORCE_3.pdf",
+        "echauffement": [
+          "Échauffement bulgare avec charges de 2 à 4 kg",
+          "Barre de 20 kg pour une première activation musculaire avant le circuit"
+        ],
+        "blocs": [
+          {
+            "nom": "Circuit barre – sans poser la barre",
+            "tours": 6,
+            "repos_entre_exercices_sec": 0,
+            "note": "Premier tour léger, puis augmenter progressivement la charge. Récupération 2 min après le circuit.",
+            "exercices": [
+              {
+                "nom": "Soulevé de terre",
+                "reps": 10
+              },
+              {
+                "nom": "Rowing barre",
+                "reps": 10
+              },
+              {
+                "nom": "Développé militaire",
+                "reps": 10
+              },
+              {
+                "nom": "Back squat",
+                "reps": 10
+              },
+              {
+                "nom": "Good morning",
+                "reps": 10
+              }
+            ]
+          },
+          {
+            "nom": "Travail avec haltères",
+            "series": 4,
+            "exercices": [
+              {
+                "nom": "Haltères sol → au-dessus de la tête",
+                "reps": 12,
+                "note": "Descendre toucher le sol, remonter bras au-dessus de la tête, contrôle total"
+              }
+            ]
+          },
+          {
+            "nom": "Tractions & Dips",
+            "tours": 3,
+            "exercices": [
+              {
+                "nom": "Tractions",
+                "reps": 15
+              },
+              {
+                "nom": "Dips",
+                "reps": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "force-04",
+        "titre": "Programme Force – Hypertrophie",
+        "categorie": "force",
+        "markdown": "programmes/force-04-hypertrophie.md",
+        "source": "sources/FORCE_4.pdf",
+        "echauffement": [
+          "5 min vélo, rameur, assault bike, skierg ou tapis de course",
+          "4 × 10 reps élévation frontale à l'haltère 7 kg"
+        ],
+        "blocs": [
+          {
+            "nom": "Bloc 1",
+            "tours": 5,
+            "exercices": [
+              {
+                "nom": "Soulevé de terre sumo",
+                "reps": 5,
+                "intensite": "80 % du max"
+              },
+              {
+                "nom": "Kettlebell arraché entre step",
+                "reps": 10
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 2",
+            "tours": 5,
+            "exercices": [
+              {
+                "nom": "Fentes avant (front fente)",
+                "reps": 5
+              },
+              {
+                "nom": "Garde Greco position très fléchie, dos droit",
+                "duree_sec": 60,
+                "note": "30 sec jambe droite / 30 sec jambe gauche"
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 3",
+            "tours": 5,
+            "exercices": [
+              {
+                "nom": "Développé couché au sol avec haltères, hanches levées",
+                "reps": 5
+              },
+              {
+                "nom": "Lancés de medicine ball au sol",
+                "reps": 6
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 4 – Épaules & Gym",
+            "tours": 5,
+            "intensite": "90 % du max",
+            "exercices": [
+              {
+                "nom": "Développé militaire",
+                "reps": 5
+              },
+              {
+                "nom": "Landmine rotation bas",
+                "reps": 20,
+                "note": "10 de chaque côté"
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 5 – Coordination & Repérage dans l'espace",
+            "exercices": [
+              {
+                "nom": "Travail de nuque (surpassé)",
+                "series": 4,
+                "reps": 20,
+                "charge_kg": 10
+              },
+              {
+                "nom": "Good morning bas",
+                "series": 3,
+                "reps": 10
+              },
+              {
+                "nom": "Lombaires (au sol ou sur banc)",
+                "series": 4,
+                "reps": 30
+              }
+            ]
+          }
+        ],
+        "charges_attendues": {
+          "SDT sumo": "130-160 kg",
+          "Fente avant": "110-130 kg",
+          "Développé couché au sol": "40 kg haltère",
+          "Développé militaire": "55-65 kg"
+        }
+      },
+      {
+        "id": "force-05",
+        "titre": "Programme force / endurance de force + Circuit métabolique géorgien",
+        "categorie": "endurance-de-force",
+        "markdown": "programmes/force-05-endurance-circuit-georgien.md",
+        "source": "sources/FORCE_5.pdf",
+        "blocs": [
+          {
+            "nom": "Bloc 1 – Force et endurance de force",
+            "series": 4,
+            "type": "supersets",
+            "supersets": [
+              [
+                {
+                  "nom": "Développé couché avec kettlebell",
+                  "reps": 8
+                },
+                {
+                  "nom": "Tirages alternés avec kettlebell",
+                  "reps": 20
+                }
+              ],
+              [
+                {
+                  "nom": "Pull-over",
+                  "reps": 8
+                },
+                {
+                  "nom": "Dips lestés",
+                  "reps": 10
+                }
+              ],
+              [
+                {
+                  "nom": "Good morning sumo",
+                  "reps": 8
+                },
+                {
+                  "nom": "Isométrie barre (pronation/supination)",
+                  "duree_sec": 20
+                }
+              ]
+            ]
+          },
+          {
+            "nom": "Circuit métabolique géorgien (Lado K.)",
+            "matches": "1 à 2",
+            "note": "1 match si fatigue élevée, 2 si bonne forme. Barre de 20 kg. 6 min par match.",
+            "sous_blocs": [
+              {
+                "nom": "Bloc A – Épaules & Dos",
+                "repos_apres_sec": 60,
+                "exercices": [
+                  {
+                    "nom": "Élévations épaules (pronation)",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Développé militaire face",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Tirage pronation",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Tirage bas du dos",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Mouvements circulaires (moulin) en pronation",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Élévations épaules pronation",
+                    "duree_sec": 30
+                  }
+                ]
+              },
+              {
+                "nom": "Bloc B – Bras & Épaules postérieures",
+                "exercices": [
+                  {
+                    "nom": "Curl biceps",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Tirage supination",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Développé arrière d'épaules",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Tirage bas du dos supination",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Moulin",
+                    "duree_sec": 60
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "retour_au_calme": [
+          "Étirements"
+        ]
+      },
+      {
+        "id": "force-08",
+        "titre": "Programme Force & Volume – Haut du corps / Poignets / Grip",
+        "categorie": "force",
+        "markdown": "programmes/force-08-haut-du-corps-poignets-grip.md",
+        "source": "sources/FORCE_8.pdf",
+        "blocs": [
+          {
+            "nom": "1. Activation / Spécifique",
+            "exercices": [
+              {
+                "nom": "Papillon allongé sur la poulie",
+                "series": 5,
+                "reps": 20
+              },
+              {
+                "nom": "Exercice Khamzat à la poulie",
+                "series": 3,
+                "duree_sec": 180
+              }
+            ]
+          },
+          {
+            "nom": "2. Poussée verticale",
+            "exercices": [
+              {
+                "nom": "Développé militaire assis",
+                "reps_par_serie": [
+                  20,
+                  15,
+                  12,
+                  12,
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "nom": "3. Bas du corps",
+            "exercices": [
+              {
+                "nom": "Double squat bas",
+                "series": 5,
+                "reps": 5
+              },
+              {
+                "nom": "SDT contre mur",
+                "series": 5,
+                "reps": 3
+              }
+            ]
+          },
+          {
+            "nom": "4. Poignets & grip",
+            "exercices": [
+              {
+                "nom": "Haltère band sur barre – travail de poignet",
+                "duree_sec": 90
+              },
+              {
+                "nom": "Farmer walk",
+                "note": "3 allers-retours de l'équivalent de deux tapis"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "explo-03",
+        "titre": "Programme Explosivité – Puissance, Dos & Coordination",
+        "categorie": "explosivite",
+        "semaine": 1,
+        "markdown": "programmes/explosivite-03-puissance-dos-coordination.md",
+        "source": "sources/EXPLO_3E.pdf",
+        "objectif": "Développer la puissance dorsale, la coordination, la tonicité du tronc et les réflexes explosifs spécifiques à la lutte.",
+        "repos_entre_blocs_sec": [
+          60,
+          90
+        ],
+        "blocs": [
+          {
+            "nom": "Bloc 1 – Rowing alterné & explosif",
+            "series": 5,
+            "exercices": [
+              {
+                "nom": "Rowing barre prise alternée",
+                "reps": 6,
+                "note": "Ne pas lâcher la barre entre les mains"
+              },
+              {
+                "nom": "Rowing explosif départ barre au sol",
+                "reps": 4,
+                "note": "Exécution rapide, tempo explosif"
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 2 – T-Bar & Kettlebell",
+            "series": 5,
+            "exercices": [
+              {
+                "nom": "T-Bar entre les jambes",
+                "reps": 6,
+                "note": "Mouvement balistique"
+              },
+              {
+                "nom": "Kettlebell snatch style gréco-romaine",
+                "reps": 6,
+                "note": "Puissance unilatérale, transfert vertical"
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 3 – Puissance & explosivité (full body)",
+            "series": 5,
+            "type": "supersets",
+            "supersets": [
+              [
+                {
+                  "nom": "Good morning",
+                  "reps": 15,
+                  "intensite": "50 % du 1RM"
+                },
+                {
+                  "nom": "Bras à la volée (élastique ou poulie haute)",
+                  "reps": 6
+                }
+              ],
+              [
+                {
+                  "nom": "Zercher squat",
+                  "reps": 10,
+                  "intensite": "50 %"
+                },
+                {
+                  "nom": "Squats sautés départ genoux",
+                  "reps": 6
+                }
+              ],
+              [
+                {
+                  "nom": "Développé militaire",
+                  "reps": 10,
+                  "intensite": "50 %"
+                },
+                {
+                  "nom": "Squats sautés unilatéraux",
+                  "reps": 6,
+                  "note": "3 gauche / 3 droite"
+                }
+              ],
+              [
+                {
+                  "nom": "Épaulé",
+                  "reps": 8,
+                  "intensite": "70 %",
+                  "note": "Barre gardée en main en position haute, répétitions continues"
+                }
+              ]
+            ]
+          },
+          {
+            "nom": "Bloc 4 – Coordination & Repérage spatial",
+            "exercices": [
+              {
+                "nom": "Travail de nuque surpassé",
+                "series": 4,
+                "reps": 20,
+                "note": "10 reps si difficulté élevée"
+              },
+              {
+                "nom": "Rotation complète",
+                "series": 3,
+                "reps": "3 à 5 par côté"
+              },
+              {
+                "nom": "Lombaires (sol ou banc)",
+                "series": 4,
+                "reps": 30,
+                "note": "Extension contrôlée, sans hyperlordose"
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 5 – Pliométrie pectoraux & triceps",
+            "tours": 2,
+            "exercices": [
+              {
+                "nom": "Step-pompes dynamiques",
+                "duree_sec": 60,
+                "note": "2 mains sur step > 1 main au sol > centre > switch rapide"
+              },
+              {
+                "nom": "Pompes varan",
+                "duree_sec": 30,
+                "note": "Pompes saccadées rapides"
+              },
+              {
+                "nom": "Pompes coréennes",
+                "note": "15 m aller-retour, appui bras / jambes tendues latéralement"
+              }
+            ]
+          }
+        ],
+        "conseils": [
+          "Se concentrer sur la vitesse de contraction musculaire",
+          "Repos entre les blocs : 60 à 90 sec",
+          "Maîtriser la phase excentrique, même en explosivité",
+          "Bien s'hydrater et finir par un retour au calme ciblé"
+        ]
+      },
+      {
+        "id": "explo-07",
+        "titre": "Programme Full Body – Puissance & Explosivité (spécial lutte)",
+        "categorie": "explosivite",
+        "semaine": 1,
+        "markdown": "programmes/explosivite-07-full-body-lutte.md",
+        "source": "sources/EXPLO_7E.pdf",
+        "objectif": "Développer la force dynamique, l'explosivité musculaire et la puissance fonctionnelle pour les sports de combat.",
+        "echauffement": [
+          "5 à 10 min de cardio modéré (corde, rameur ou vélo)",
+          "Mobilisation articulaire complète (épaules, hanches, genoux)",
+          "1 série légère de chaque mouvement technique (barre vide, poids du corps)"
+        ],
+        "repos_entre_blocs_sec": [
+          60,
+          90
+        ],
+        "blocs": [
+          {
+            "nom": "Bloc 1 – Poussée & Pliométrie",
+            "exercices": [
+              {
+                "nom": "Développé couché avec haltères",
+                "reps_par_serie": [
+                  15,
+                  12,
+                  10,
+                  10
+                ],
+                "intensite": "~70 % du max"
+              },
+              {
+                "nom": "Pompes Beterbiev",
+                "series": 4,
+                "reps": 10,
+                "note": "Explosives, tempo saccadé"
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 2 – Explosivité tronc / hanches",
+            "exercices": [
+              {
+                "nom": "Arraché à la barre (snatch)",
+                "series": 4,
+                "reps": 4,
+                "note": "Barre sous tension sur toute l'amplitude"
+              },
+              {
+                "nom": "Tours de hanches avec élastique",
+                "series": 4,
+                "reps": 8
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 3 – Jambes & Relance verticale",
+            "exercices": [
+              {
+                "nom": "Back fentes serrées",
+                "reps_par_serie": [
+                  10,
+                  10,
+                  8,
+                  8,
+                  6
+                ]
+              },
+              {
+                "nom": "Saut sur box (départ genoux)",
+                "series": 5,
+                "reps": 6
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 4 – Chaîne postérieure & Snatch unilatéral",
+            "exercices": [
+              {
+                "nom": "Good morning barre légère",
+                "reps_par_serie": [
+                  12,
+                  12,
+                  10,
+                  10,
+                  8
+                ]
+              },
+              {
+                "nom": "Arraché kettlebell alterné",
+                "series": 5,
+                "reps": 6
+              }
+            ]
+          },
+          {
+            "nom": "Bloc 5 – Pliométrie medecine ball",
+            "tours": "2 à 3",
+            "note": "Choisir 3 à 4 exercices, 30–40 sec de travail par mouvement",
+            "selection": [
+              "Slam au sol (frontal)",
+              "Lancer oblique (mur ou sol)",
+              "Lancer arrière au-dessus de la tête",
+              "Russian twist explosif (rebond au sol)",
+              "Squat + lancer frontal",
+              "Step-up + lancer rotatif",
+              "Jump squat + slam",
+              "Rebond de med ball en push-up",
+              "Sprint départ med ball",
+              "Fente + lancer au sol (alternée)"
+            ]
+          }
+        ],
+        "conseils": [
+          "Respecter les temps de repos (60 à 90 sec) pour garder la qualité d'exécution",
+          "Privilégier la vitesse dans les mouvements explosifs, pas la charge maximale",
+          "Terminer par de la mobilité ciblée (hanches, ischios, thorax)"
+        ]
+      },
+      {
+        "id": "lactique-02",
+        "titre": "Programme Anaérobie Lactique",
+        "categorie": "lactique",
+        "markdown": "programmes/lactique-02-anaerobie.md",
+        "source": "sources/LACTIQUE_2.pdf",
+        "objectif": "Développer l'explosivité, l'endurance musculaire et la résistance à la fatigue lactique.",
+        "echauffement": [
+          "2 tours de piste ou 5 min de vélo"
+        ],
+        "blocs": [
+          {
+            "nom": "Tapis de course",
+            "exercices": [
+              {
+                "nom": "Sprint / repos",
+                "repetitions": 15,
+                "effort_sec": 30,
+                "repos_sec": 30,
+                "note": "Vitesse 12–14, descendre si trop difficile"
+              }
+            ]
+          },
+          {
+            "nom": "Assault bike ou vélo",
+            "exercices": [
+              {
+                "nom": "Intervalles 15/30",
+                "series": 2,
+                "duree_sec": 480,
+                "effort_sec": 15,
+                "repos_sec": 30
+              },
+              {
+                "nom": "Intervalles 7/3",
+                "series": 2,
+                "repetitions": 10,
+                "effort_sec": 7,
+                "repos_sec": 3
+              }
+            ]
+          }
+        ],
+        "retour_au_calme": [
+          "Étirements des ischio-jambiers"
+        ]
+      },
+      {
+        "id": "lactique-cardio",
+        "titre": "Lactique Cardio – Circuit cubain",
+        "categorie": "lactique",
+        "markdown": "programmes/lactique-cardio.md",
+        "source": "sources/LACTIQUE_CARDIO.pdf",
+        "echauffement": [
+          "5 min vélo + articulations"
+        ],
+        "blocs": [
+          {
+            "nom": "Tapis de course en garde",
+            "note": "Pente 17–19°, marcher en fléchissant les genoux 15–20 min. Pauses toutes les 2 min si trop dur. Puis 5 min de pause.",
+            "duree_min": [
+              15,
+              20
+            ]
+          },
+          {
+            "nom": "Circuit cubain",
+            "note": "3 matchs. Chaque match = 2 passages de la série, 30 sec de pause entre les passages, 2 min entre les matchs.",
+            "matches": [
+              {
+                "nom": "1er match – série A",
+                "passages": 2,
+                "pause_entre_passages_sec": 30,
+                "exercices": [
+                  {
+                    "nom": "Rotation par-dessus la tête",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Développé par-dessus la tête",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "15 tours dans un sens, 15 dans l'autre",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Tracteur",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Push devant",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Latéral",
+                    "duree_sec": 30
+                  }
+                ]
+              },
+              {
+                "nom": "2e match – série B",
+                "passages": 2,
+                "pause_entre_passages_sec": 30,
+                "exercices": [
+                  {
+                    "nom": "Épaule",
+                    "duree_sec": 30,
+                    "note": "15 un bras, 15 l'autre"
+                  },
+                  {
+                    "nom": "Tirage",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Volant",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Derrière la tête",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Garde coude fermé",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Épaule jeté",
+                    "duree_sec": 30
+                  }
+                ]
+              },
+              {
+                "nom": "3e match – série A",
+                "passages": 2,
+                "pause_entre_passages_sec": 30,
+                "exercices": [
+                  {
+                    "nom": "Rotation par-dessus la tête",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Développé par-dessus la tête",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "15 tours dans un sens, 15 dans l'autre",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Tracteur",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Push devant",
+                    "duree_sec": 30
+                  },
+                  {
+                    "nom": "Latéral",
+                    "duree_sec": 30
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nom": "Finition",
+            "exercices": [
+              {
+                "nom": "Lombaires sans poids",
+                "series": 4,
+                "reps": 40
+              }
+            ]
+          }
+        ],
+        "retour_au_calme": [
+          "Étirements"
+        ]
+      },
+      {
+        "id": "lactique-piste",
+        "titre": "Séance Lactique – Préparation physique spécifique (piste 400 m)",
+        "categorie": "lactique",
+        "markdown": "programmes/lactique-piste-400m.md",
+        "source": "sources/LACTIQUE_PISTE_400M.pdf",
+        "echauffement": [
+          "2 tours de piste en trottinement",
+          "Étirements dynamiques ciblant les ischio-jambiers"
+        ],
+        "blocs": [
+          {
+            "nom": "Bloc lactique – piste",
+            "blocs_nb": 3,
+            "exercices": [
+              {
+                "nom": "400 m",
+                "repetitions": 3,
+                "objectif": "moins de 1'25",
+                "repos_entre_reps_sec": 60,
+                "repos_entre_blocs_sec": 240
+              }
+            ]
+          },
+          {
+            "nom": "Renforcement spécifique lutte (isométrie Greco)",
+            "exercices": [
+              {
+                "nom": "Garde Greco position fléchie basse",
+                "series": 2,
+                "duree_sec": 180,
+                "note": "Maintien, appuis, engagement postural"
+              }
+            ]
+          }
+        ],
+        "retour_au_calme": [
+          "Étirements ciblés : quadriceps, ischio-jambiers, mollets"
+        ]
+      }
+    ]
+  };
+
+/* Croisement avec la zone rouge de CE programme-ci. La prog de Mathias est
+   écrite pour un lutteur sans antécédent d'épaule : certains de ses
+   mouvements sont exclus ici. On le signale au lieu de le masquer. */
+const LUTTE_RISQUE = [
+  {re:/arrach|snatch/i, niveau:"red", txt:"Arraché : réception bras tendus au-dessus de la tête, rotation externe maximale sous charge. Zone rouge de ton programme."},
+  {re:/épaulé|jeté/i, niveau:"red", txt:"Épaulé / jeté lourd sans coach : même position de réception. Zone rouge de ton programme."},
+  {re:/dips lest/i, niveau:"red", txt:"Dips lestés en grande amplitude : épaule sous le coude + charge. Zone rouge — partiel non lesté seulement."},
+  {re:/derrière la tête|arrière d'épaules/i, niveau:"warn", txt:"Si c'est un développé derrière la nuque, c'est zone rouge. À passer devant."},
+  {re:/nuque/i, niveau:"warn", txt:"Pont de nuque de lutteur : charge cervicale très spécifique, hors de ton programme."},
+  {re:/pompes coréennes|pompes varan|step-pompes/i, niveau:"warn", txt:"Pliométrie de pompes : appui au sol en amplitude subie, à aborder prudemment avec ton épaule."}
+];
+function lutteRisque(nom){ return LUTTE_RISQUE.find(r => r.re.test(nom)) || null; }
+
+/* ════════════════════════════════════════════════════════════════
+   4. ÉTAT — localStorage
    ════════════════════════════════════════════════════════════════ */
 
 const KEY = "coach.leo.v1";
@@ -460,7 +1448,9 @@ const DEFAULTS = {
   nutri:{},              // "YYYY-MM-DD": {kcal, prot}
   bloc:1,
   drills:{},
-  prep:{}                // "YYYY-MM-DD": true
+  prep:{},               // "YYYY-MM-DD": true
+  lutte:[],              // {id, date, seance} — séances lutte faites
+  lutteCat:"toutes"      // filtre de l'onglet Lutte
 };
 
 let S = load();
@@ -567,7 +1557,7 @@ function nutriSemaine(){
 }
 
 /* ════════════════════════════════════════════════════════════════
-   4. GRAPHIQUES — SVG inline, une seule teinte par série,
+   5. GRAPHIQUES — SVG inline, une seule teinte par série,
       marques fines, grille discrète, valeurs en repère d'axe
    ════════════════════════════════════════════════════════════════ */
 
@@ -656,7 +1646,7 @@ function lineChart(pts, opts){
 }
 
 /* ════════════════════════════════════════════════════════════════
-   5. RENDU
+   6. RENDU
    ════════════════════════════════════════════════════════════════ */
 
 const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
@@ -1208,11 +2198,131 @@ function records(){
   return Object.values(best).sort((a,b)=>b.score-a.score);
 }
 
+/* ─────────── LUTTE ─────────── */
+function luttePresc(e){
+  const p = [];
+  if(e.series) p.push(e.series + " série" + (e.series>1?"s":""));
+  if(e.reps_par_serie) p.push(e.reps_par_serie.join(" – ") + " reps");
+  else if(e.reps != null) p.push(typeof e.reps === "number" ? e.reps + " reps" : e.reps);
+  if(e.repetitions) p.push(e.repetitions + " ×");
+  if(e.duree_sec) p.push(fmtRepos(e.duree_sec));
+  if(e.effort_sec) p.push(e.effort_sec + " s effort / " + e.repos_sec + " s repos");
+  if(e.charge_kg) p.push(e.charge_kg + " kg");
+  if(e.intensite) p.push(e.intensite);
+  if(e.objectif) p.push("objectif " + e.objectif);
+  return p.join(" · ");
+}
+function lutteExo(e){
+  const r = lutteRisque(e.nom);
+  const presc = luttePresc(e);
+  const sec = e.duree_sec || e.effort_sec || 0;
+  return `<div class="ex">
+    <div class="ex-b">${esc(e.nom)}
+      ${presc ? `<span class="ex-p">${esc(presc)}</span>` : ""}
+      ${e.note ? `<span class="ex-n">${esc(e.note)}</span>` : ""}
+      ${r ? `<span class="ex-n" style="color:var(--${r.niveau==="red"?"danger":"warn"})"><b>${r.niveau==="red"?"Zone rouge":"Prudence"} —</b> ${esc(r.txt)}</span>` : ""}
+    </div>
+    ${sec ? `<button class="chrono" type="button" data-chrono="${sec}">${sec} s ▸</button>` : ""}
+  </div>`;
+}
+function lutteVolume(b){
+  const v = [];
+  if(b.tours) v.push(b.tours + " tours");
+  if(b.series) v.push(b.series + " séries");
+  if(b.matches) v.push(b.matches + " match" + (String(b.matches).match(/^[2-9]/) ? "s" : ""));
+  if(b.blocs_nb) v.push(b.blocs_nb + " blocs");
+  if(b.passages) v.push(b.passages + " passages");
+  if(b.duree_min) v.push(b.duree_min.join("–") + " min");
+  if(b.repos_entre_exercices_sec === 0) v.push("sans pause");
+  return v.join(" · ");
+}
+function lutteBloc(b){
+  const vol = lutteVolume(b);
+  let corps = "";
+  if(b.exercices) corps += b.exercices.map(lutteExo).join("");
+  if(b.supersets) corps += b.supersets.map((ss,i) =>
+    `<div class="blk-sub"><div class="blk-v">Superset ${i+1}</div>${ss.map(lutteExo).join("")}</div>`).join("");
+  if(b.sous_blocs) corps += b.sous_blocs.map(sb =>
+    `<div class="blk-sub"><div class="blk-h"><b>${esc(sb.nom)}</b>${sb.repos_apres_sec?`<span class="blk-v">puis ${fmtRepos(sb.repos_apres_sec)} de repos</span>`:""}</div>${(sb.exercices||[]).map(lutteExo).join("")}</div>`).join("");
+  if(b.matches && Array.isArray(b.matches)) corps += b.matches.map(m =>
+    `<div class="blk-sub"><div class="blk-h"><b>${esc(m.nom)}</b><span class="blk-v">${m.passages} passages · ${fmtRepos(m.pause_entre_passages_sec)} entre les deux</span></div>${(m.exercices||[]).map(lutteExo).join("")}</div>`).join("");
+  if(b.selection) corps += `<div class="blk-sub stack-sm">${b.selection.map((x,i) =>
+    `<div class="rule"><span class="rule-n">${i+1}</span><span class="rule-b">${esc(x)}</span></div>`).join("")}</div>`;
+  return `<div class="blk">
+    <div class="blk-h"><b>${esc(b.nom)}</b>${vol?`<span class="blk-v">${esc(vol)}</span>`:""}</div>
+    ${b.note ? `<p class="ex-n" style="margin-bottom:var(--sp2)">${esc(b.note)}</p>` : ""}
+    ${corps}
+  </div>`;
+}
+function lutteSeance(sc, fait){
+  const nRouge = (JSON.stringify(sc).match(/arrach|snatch|épaulé|jeté|dips lest/gi) || []).length;
+  return `<details>
+    <summary><span class="seance-sum">${esc(sc.titre)}
+      ${fait ? `<span class="tag ok">faite</span>` : ""}
+      ${nRouge ? `<span class="tag red">zone rouge</span>` : ""}</span></summary>
+    <div class="dbody">
+      ${sc.objectif ? `<p class="lede" style="font-size:14px; margin-bottom:var(--sp3)">${esc(sc.objectif)}</p>` : ""}
+      ${sc.echauffement ? `<div class="blk"><div class="blk-h"><b>Échauffement</b></div>
+        <div class="stack-sm">${sc.echauffement.map(x=>`<div class="rule"><span class="rule-n">·</span><span class="rule-b">${esc(x)}</span></div>`).join("")}</div></div>` : ""}
+      ${(sc.blocs||[]).map(lutteBloc).join("")}
+      ${sc.charges_attendues ? `<div class="blk"><div class="blk-h"><b>Charges attendues</b></div>
+        <table><tbody>${Object.entries(sc.charges_attendues).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${esc(v)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      ${sc.conseils ? `<div class="blk"><div class="blk-h"><b>Conseils</b></div>
+        <div class="stack-sm">${sc.conseils.map(x=>`<div class="rule"><span class="rule-n">·</span><span class="rule-b">${esc(x)}</span></div>`).join("")}</div></div>` : ""}
+      ${sc.retour_au_calme ? `<div class="blk"><div class="blk-h"><b>Retour au calme</b></div>
+        <div class="stack-sm">${sc.retour_au_calme.map(x=>`<div class="rule"><span class="rule-n">·</span><span class="rule-b">${esc(x)}</span></div>`).join("")}</div></div>` : ""}
+      <div class="blk"><button class="btn ghost sm" type="button" data-lutte-done="${sc.id}">Noter cette séance comme faite aujourd'hui</button></div>
+    </div>
+  </details>`;
+}
+function renderLutte(){
+  const cat = S.lutteCat || "toutes";
+  const seances = cat === "toutes" ? LUTTE.seances : LUTTE.seances.filter(x => x.categorie === cat);
+  const faits = new Set(S.lutte.map(x => x.seance));
+  const journal = [...S.lutte].sort((a,b) => a.date < b.date ? 1 : -1);
+  const titreDe = id => (LUTTE.seances.find(x => x.id === id) || {titre:id}).titre;
+
+  el("view-lutte").innerHTML = `
+  <div class="hero">
+    <div class="hero-band"></div>
+    <div class="hero-in">
+      <div class="eyebrow">Matériel de référence · ${LUTTE.seances.length} séances</div>
+      <h1>Prog ${esc(LUTTE.athlete)}</h1>
+      <p class="lede">${esc(LUTTE.discipline)}. Préparation physique écrite pour ${esc(LUTTE.athlete)} : force et hypertrophie, endurance de force, explosivité, anaérobie lactique. Transcrite depuis les PDF d'origine, rien n'a été réécrit.</p>
+      <div class="chips">
+        <button class="chip ${cat==="toutes"?"on":""}" type="button" aria-pressed="${cat==="toutes"}" data-lutte-cat="toutes">Toutes</button>
+        ${LUTTE.categories.map(c=>`<button class="chip ${cat===c.id?"on":""}" type="button" aria-pressed="${cat===c.id}" data-lutte-cat="${c.id}">${esc(c.label)}</button>`).join("")}
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="card" style="border-color:color-mix(in srgb,var(--danger) 35%,transparent); background:var(--danger-soft)">
+      <div class="rule" style="padding-top:0"><span class="rule-n" style="color:var(--danger)">!</span><span class="rule-b">Cette prog est écrite pour un lutteur <b>sans antécédent d'épaule</b>. Arraché, épaulé et dips lestés y figurent — ce sont trois des sept mouvements de ta zone rouge. Les séances concernées sont marquées, et chaque exercice en cause est signalé à l'endroit où il apparaît. À lire comme une référence, pas comme un programme à suivre tel quel.</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div><div class="eyebrow">${cat==="toutes" ? "Tout le programme" : esc((LUTTE.categories.find(c=>c.id===cat)||{}).label)}</div><h2>${seances.length} séance${seances.length>1?"s":""}</h2></div>
+      <span class="chip">${faits.size}/${LUTTE.seances.length} faites</span></div>
+    <div class="card">${seances.map(sc => lutteSeance(sc, faits.has(sc.id))).join("")}</div>
+  </div>
+
+  ${journal.length ? `<div class="sec"><div class="sec-head"><div><div class="eyebrow">Journal</div><h2>Séances lutte</h2></div></div>
+    <div class="card">${journal.slice(0,20).map(x=>`
+      <div class="log-item"><span class="log-d">${fmtCourt(x.date)}</span>
+        <span style="flex:1"><b style="font-weight:600">${esc(titreDe(x.seance))}</b></span>
+        <button class="log-x" type="button" data-del-lutte="${x.id}" aria-label="Supprimer">✕</button></div>`).join("")}
+    </div></div>` : ""}
+
+  <div class="sec"><p class="foot" style="padding-top:0">Les PDF d'origine sont dans <span class="num">reference/lutte-mathias/sources/</span> du dépôt.</p></div>`;
+}
+
 /* ════════════════════════════════════════════════════════════════
-   6. ÉVÉNEMENTS
+   7. ÉVÉNEMENTS
    ════════════════════════════════════════════════════════════════ */
 
-const VIEWS = {today:renderToday, muscu:renderMuscu, padel:renderPadel, fuel:renderFuel, stats:renderStats};
+const VIEWS = {today:renderToday, muscu:renderMuscu, padel:renderPadel, fuel:renderFuel, stats:renderStats, lutte:renderLutte};
 let current = "today";
 function go(v){
   current = v;
@@ -1268,7 +2378,7 @@ function setRec(exo, i){
 }
 
 document.addEventListener("click", ev => {
-  const t = ev.target.closest("[data-go],[data-start],[data-prep],[data-drill],[data-bloc],[data-eco],[data-del-sess],[data-del-padel],.ok,#endSess,#quitSess,#pSave,#wSave,#expBtn,#impBtn,#resetBtn,#themeBtn");
+  const t = ev.target.closest("[data-go],[data-start],[data-prep],[data-drill],[data-bloc],[data-eco],[data-del-sess],[data-del-padel],[data-lutte-cat],[data-lutte-done],[data-del-lutte],[data-chrono],.ok,#endSess,#quitSess,#pSave,#wSave,#expBtn,#impBtn,#resetBtn,#themeBtn");
   if(!t) return;
 
   if(t.dataset.start){ ensureSession(t.dataset.start); go("muscu"); return; }
@@ -1306,6 +2416,15 @@ document.addEventListener("click", ev => {
   if(t.dataset.bloc){ S.bloc = Number(t.dataset.bloc); save(); refresh(); return; }
 
   if(t.dataset.eco){ S.profil.eco = !S.profil.eco; save(); refresh(); return; }
+
+  if(t.dataset.lutteCat){ S.lutteCat = t.dataset.lutteCat; save(); refresh(); return; }
+  if(t.dataset.chrono){ startTimer(Number(t.dataset.chrono)); return; }
+  if(t.dataset.lutteDone){
+    S.lutte = S.lutte.filter(x => !(x.seance===t.dataset.lutteDone && x.date===TODAY));
+    S.lutte.push({id:"l"+Date.now(), date:TODAY, seance:t.dataset.lutteDone});
+    save(); refresh(); return;
+  }
+  if(t.dataset.delLutte){ S.lutte = S.lutte.filter(x => x.id !== t.dataset.delLutte); save(); refresh(); return; }
 
   if(t.id==="endSess"){
     const s = sessionDuJour();
